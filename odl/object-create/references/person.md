@@ -20,9 +20,17 @@ Call `get_object_create_playbook({ object_type: "person" })` for `required_updat
 
 Author name + the specific book when this is an author job. Homonyms do not count as found. Fetch the **profile URL / slug they gave**, not a same-name search hit. Do not merge Scholar, news, or other slugs that share the name.
 
+**Same-name external match is not identity.** Before writing Wikidata, Wikipedia, VIAF, ISNI, LCCN, title, category, or occupation from an external record onto an existing person, the record must agree with a fact already on the object. A search hit that is merely a human with the same name is a skip.
+
+Agree means at least one of: official site domain matches; a book already linked to this object is theirs; a second legal name on the object appears on the external record; the profession in the existing description or title is the same profession. Stage names, nicknames, and brand-like names always need that second anchor.
+
+If the existing description's profession conflicts with the external profession, write nothing from that record. Do not overwrite title, category, occupation, or identifiers. A wrong authority id is worse than an empty identifier.
+
 ## Title
 
 Who they are professionally. Not `Author`. Not awards-as-identity. Not `New York Times bestselling` / `acclaimed` / `award-winning`.
+
+Do not use the first Wikidata occupation as `title`. Title is the profession the existing listing and the lead sentence actually support. Drop a minor occupation that is not that profession.
 
 ## Description
 
@@ -32,7 +40,9 @@ The **person / career**. Not a blurb of a triggering book. Not why they sit on a
 
 ## Website, socials, email
 
-`website` = official site when it exists. Homepage socials → `link` HTTPS URLs. Public contact on that site → `email` (decode `[at]`). Placeholders skip. Do not scrape Instagram from the agent IP.
+`website` = official site when it exists: `{ title: host without www, link }`. Homepage socials → `link` HTTPS URLs. Public **personal** contact on that site → `email` (decode `[at]`). Skip `info@` / `hello@` / support, and speaker-bureau / PR / booking inboxes. Placeholders skip. Do not scrape Instagram from the agent IP.
+
+**Deceased authors:** if a foundation, estate, or relatives (copyright holders) still run a company that carries the person's work, `website` may be that company's official site. If that company already exists as an ODL `business`, `parent` may be that object_id. Do not invent a parent. Do not use `parent` as a living person's employer.
 
 ## LinkedIn (when the user gave an `/in/<slug>` URL)
 
@@ -45,13 +55,19 @@ The **person / career**. Not a blurb of a triggering book. Not why they sit on a
 
 Supported updates (registry): status, image, name, title, description, imageBackground, parent, tagCategory, tagCategoryItem, website, link, email, identifier, …. Use `get_update_schema({ update_type })` for `value_kind`, `cardinality`, and `localizable`.
 
-## Categories and tags (soft)
+## Category
 
-Registry `supposed_updates`:
+Own field — independent of Education / Occupation / Interests. Discovery, filtering, and navigation. Not a `tagCategory` named Category. Do not assign categories that only repeat the object type (`People`, `Persons`, `Individuals`, `Professionals`).
 
-- `tagCategory`: "Education", "Occupation", "Interests"
+Ask: would someone interested in this category naturally consider this person relevant to discover, follow, learn from, consult, or connect with? Technical membership is not enough.
 
-See [object content standards](../../object-content-standards/SKILL.md) for shop `category` vs discover tags.
+Aim **3–5** rows; **7** ceiling. Empty if the notes do not support any. Title Case. Plural for professions (`Authors`, not Author). No geography in the name. No promotional labels (Thought Leaders, Visionaries). Casual interests stay Interests tags. Full rules: [person-category.md](person-category.md).
+
+## Tags
+
+Registry buckets only: `Education`, `Occupation`, `Interests`. Do not invent extra `tagCategory` names. Do not mechanically generate `category` from tags.
+
+See [object content standards](../../object-content-standards/SKILL.md) for shop `category` vs discover tags. That shop rule does not apply to a person.
 
 ## Locales
 
