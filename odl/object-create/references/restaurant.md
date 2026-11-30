@@ -73,7 +73,7 @@ Discover tags:
 - `Ambience`, `Service`, `Food`, `Value` — `aggregateRating` dimensions, not tag buckets
 - `Cuisine`, `Features`, `Good For` — `tagCategory` keys only
 
-Always create those three tag rows. Do not invent other names (Type, Pros, Cons, Location). Do not create a `tagCategory` named Category. Lowercase tags are OK. Do not rewrite a valid tag only to change case.
+Always create the three `tagCategory` rows (Cuisine, Features, Good For), including when a row has no items. Items only when a source states them. Unsure = no items, not a missing row and not an invented tag. Do not invent other names (Type, Pros, Cons, Location). Do not create a `tagCategory` named Category. Lowercase tags are OK. Do not rewrite a valid tag only to change case.
 
 - **Cuisine:** what they cook. Drop generic types (`Restaurant`, `Food`, `Establishment`). Diet words are not cuisine.
 - **Features:** amenities a source states. “Gluten free upon request” is a Features tag, not a title.

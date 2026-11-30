@@ -37,6 +37,8 @@ Tags — same search, extra categories Maps does not already cover. Canonical ke
 Empty array if unsure. Do not duplicate Maps cuisine. Do not invent.
 ```
 
+Those arrays are tag items. An empty array means that `tagCategory` row is still created with no items. Do not omit the row. Do not invent items.
+
 ## QA (fail = rewrite, do not publish)
 
 - Title must sit under `name` without competing with it.
