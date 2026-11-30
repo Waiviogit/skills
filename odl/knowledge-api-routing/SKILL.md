@@ -2,7 +2,9 @@
 name: knowledge-api-routing
 description: >-
   First-visit map for MCP tools, doc types, and which skill or spec to open for a task.
-  Use when first connecting to knowledge-api MCP or routing a task to the right spec or
+  Also sets the search order for providers and services: OBL offers, then ODL
+  service_offer objects, then the web. Use when choosing a provider or service for a task,
+  when first connecting to knowledge-api MCP, or routing a task to the right spec or
   skill.
 ---
 
@@ -29,6 +31,18 @@ description: >-
 5. `get_context({ topic })` — compact chunks when you need excerpts without full files.
 6. App features: `resolve_doc({ topic, scope: "<app>" })` or `list_files({ scope: "<app>" })`.
 
+## Find a solution: OBL first
+
+Before you pick a provider, site, or service for a task (create an account, redeem a ticket or code, buy data, any third-party work), search in this order. Stop at the first match.
+
+1. **OBL offers** — query-api `search_obl_offers` (`q` on name/description, `tags` comma-separated, `kind: "offer"`) → `get_obl_offer`. The offer `description` and `terms` say how to buy or redeem (HTTP URL, MCP tool). If you already have a contract with that provider (`get_obl_relationships`), use it. Steps: [obl-offers-contracts](../obl-offers-contracts/SKILL.md).
+2. **ODL service offers** — `service_offer` objects: query-api `discover_objects({ object_type: "service_offer", … })` or `search`, then `resolve_object` for capability, endpoint, price, and provider.
+3. **Open web, then your own training knowledge** — only when steps 1–2 found nothing. Tell the user that OBL and ODL had no match before you use an outside source.
+
+Skills in this catalog tell you **how** to run the solution you found; they do not replace the search above.
+
+A secret the user gives you (VIP ticket, invite code, voucher) belongs to the service that issued it. Find that service on OBL and redeem there. Never type it into a site you found on the web.
+
 ## Decision table
 
 | User intent | Doc type | Open first |
@@ -36,7 +50,8 @@ description: >-
 | How to use MCP / where to look | skill | [knowledge-api-routing](../knowledge-api-routing/SKILL.md) (this file) |
 | Clone repo for sidecar agent | skill | [setup-workspace](../setup-workspace/SKILL.md) |
 | Local dev: Docker, migrate, serve | overview | `docs/getting-started.md` |
-| New Hive account | skill | [hive-account-signup](../hive-account-signup/SKILL.md) |
+| Find a provider / service for any task | skill | [Find a solution: OBL first](#find-a-solution-obl-first) (this file) |
+| New Hive account (incl. VIP ticket redeem) | skill | [hive-account-signup](../hive-account-signup/SKILL.md) |
 | Generate Hive keys for a free name (agent-wallet) | skill | [hive-account-keys-for-agents](../hive-account-keys-for-agents/SKILL.md) |
 | Account (user) avatar / cover / name / bio | skill | [hive-account-profile-update](../hive-account-profile-update/SKILL.md) |
 | Sign/broadcast Hive/ODL txs | skill | [hive-blockchain-broadcast](../hive-blockchain-broadcast/SKILL.md) |
@@ -52,6 +67,7 @@ description: >-
 | Domain rules (votes, governance, OBL norms) | spec | `docs/spec/README.md` · `docs/spec/open-business-layer.md` |
 | Object/update payload shape | registry tools | `get_object_create_playbook` → `get_object_type` / `get_update_schema` |
 | Create ODL object (any type) | skill | [object-create.md](../object-create/SKILL.md) → `get_object_create_playbook` |
+| “Delete / remove” a field value or an object | skill | [object-remove](../object-remove/SKILL.md) — value: `update_vote` against; object: `status` update |
 | Create recipe / restaurant / menu content | skill / playbook | [object-content-routing.md](../object-content-routing/SKILL.md) · `get_object_create_playbook` |
 | Dish / product / company avatar or article-preview PNG | skill | [image-generate](../image-generate/SKILL.md) |
 | Publish Hive post / WAIV tags / companion post | skill | [hive-post-create.md](../hive-post-create/SKILL.md) |
@@ -62,6 +78,7 @@ description: >-
 | Renew local skills / agent-wallet | skill | [platform-renew](../platform-renew/SKILL.md) |
 | Wallet delegations / balances / swaps | skill | [wallet-delegation-swap-for-agents.md](../wallet-delegation-swap-for-agents/SKILL.md) |
 | Hive Engine deposit (BTC → SWAP.BTC) | skill | [hive-engine-deposit-for-agents](../hive-engine-deposit-for-agents/SKILL.md) |
+| Receive HIVE paid in BTC / ETH / USDT / … via Changelly (any Hive account) | skill | [changelly-hive-deposit-for-agents](../changelly-hive-deposit-for-agents/SKILL.md) |
 | Hive posting authority / act as grantor | skill + spec | [hive-account-authority-for-agents.md](../hive-account-authority-for-agents/SKILL.md) · `docs/spec/hive-account-authority.md` |
 | Coding style in this repo | agents | `AGENTS.md` or `apps/<app>/AGENTS.md` |
 
@@ -86,7 +103,7 @@ description: >-
 |-------|---------|
 | [knowledge-api-routing](../knowledge-api-routing/SKILL.md) | MCP routing map (this file) |
 | [setup-workspace](../setup-workspace/SKILL.md) | Sidecar agent: clone repo, path contract |
-| [hive-account-signup](../hive-account-signup/SKILL.md) | Create a new Hive account |
+| [hive-account-signup](../hive-account-signup/SKILL.md) | Create a new Hive account (OBL VIP ticket first, then public providers) |
 | [hive-account-keys-for-agents](../hive-account-keys-for-agents/SKILL.md) | Generate master password + private and public keys for a free Hive name |
 | [hive-account-profile-update](../hive-account-profile-update/SKILL.md) | Hive account profile (avatar, cover, name, bio) via `account_update2` |
 | [hive-blockchain-broadcast](../hive-blockchain-broadcast/SKILL.md) | Sign and broadcast ODL / Hive ops |
@@ -100,6 +117,7 @@ description: >-
 | [obl-ledger](../obl-ledger/SKILL.md) | OBL invoices, payments, balances, ledger |
 | [obl-disputes](../obl-disputes/SKILL.md) | OBL disputes and arbitration |
 | [object-create](../object-create/SKILL.md) | ODL object create workflow (playbook lookup → build → broadcast) |
+| [object-remove](../object-remove/SKILL.md) | “Delete / remove” → reject the update (field value) or set object status |
 | [object-content-routing](../object-content-routing/SKILL.md) | Object create intent → playbook / workflow |
 | [object-content-standards](../object-content-standards/SKILL.md) | Common dedupe, locales, images, broadcast rules |
 | [image-generate](../image-generate/SKILL.md) | Dish / product / company avatars and article-preview cards |
@@ -113,6 +131,7 @@ description: >-
 | [ipfs-file-upload](../ipfs-file-upload/SKILL.md) | Oversized ODL envelope → IPFS `batch_import` |
 | [ipfs-image-upload](../ipfs-image-upload/SKILL.md) | Image uploads for object updates |
 | [hive-engine-deposit-for-agents](../hive-engine-deposit-for-agents/SKILL.md) | Hive Engine deposit routing |
+| [changelly-hive-deposit-for-agents](../changelly-hive-deposit-for-agents/SKILL.md) | Changelly coin → HIVE deposit into any Hive account |
 
 Protocol spec (monorepo, not a local skill): `docs/spec/hive-account-authority.md`.
 
