@@ -26,21 +26,25 @@ Agree means at least one of: official site domain matches; a book already linked
 
 If the existing description's profession conflicts with the external profession, write nothing from that record. Do not overwrite title, category, occupation, or identifiers. A wrong authority id is worse than an empty identifier.
 
+If a wrong external identity already won, vote against that title, category, occupation, and the Wikidata, Wikipedia, VIAF, ISNI, and LCCN rows. Replacing the title alone leaves the wrong authority id winning.
+
 ## Title
 
 Who they are professionally. Not `Author`. Not awards-as-identity. Not `New York Times bestselling` / `acclaimed` / `award-winning`.
 
-Do not use the first Wikidata occupation as `title`. Title is the profession the existing listing and the lead sentence actually support. Drop a minor occupation that is not that profession.
+Do not use the first Wikidata occupation as `title`. Title is the profession the existing listing and the lead sentence actually support. Drop a minor occupation that is not that profession (a voice-actor occupation on a novelist, a pentathlete occupation on a running coach).
 
 ## Description
 
 The **person / career**. Not a blurb of a triggering book. Not why they sit on a list.
 
-**Fail and rewrite** if title or description contains: `this object`, `this profile`, `this listing`, `this record`, `supports authorship links`, `ODL`, `object_id`, `shortlist`, `outreach`, `added to this list`, `follower count`. List purpose stays on the list object.
+**Fail and rewrite** if title or description contains: `this object`, `this profile`, `this listing`, `this record`, `supports authorship links`, `ODL`, `object_id`, `shortlist`, `outreach`, `added to this list`, `follower count`, `category tagging`, `buyers evaluating`, `matches positioning`, `despite a small following`. List purpose stays on the list object.
+
+LinkedIn term counts, awards, and “three terms as …” are self-report. Keep a dated role only unless an independent minutes, agenda, or press page confirms the count. Description is the person’s career, not the employer’s service menu.
 
 ## Website, socials, email
 
-`website` = official site when it exists: `{ title: host without www, link }`. Homepage socials → `link` HTTPS URLs. Public **personal** contact on that site → `email` (decode `[at]`). Skip `info@` / `hello@` / support, and speaker-bureau / PR / booking inboxes. Placeholders skip. Do not scrape Instagram from the agent IP.
+`website` = official site when it exists: `{ title: host without www, link }`. Homepage socials → `link` HTTPS URLs. Skip YouTube search URLs (`youtube.com/results?`) — they are not a channel. Public **personal** contact on that site → `email` (decode `[at]`). Skip `info@` / `hello@` / support, speaker-bureau / PR / booking inboxes, and a university office email that is not on the person's own site. Placeholders skip. Do not scrape Instagram from the agent IP.
 
 **Deceased authors:** if a foundation, estate, or relatives (copyright holders) still run a company that carries the person's work, `website` may be that company's official site. If that company already exists as an ODL `business`, `parent` may be that object_id. Do not invent a parent. Do not use `parent` as a living person's employer.
 
@@ -61,11 +65,11 @@ Own field — independent of Education / Occupation / Interests. Discovery, filt
 
 Ask: would someone interested in this category naturally consider this person relevant to discover, follow, learn from, consult, or connect with? Technical membership is not enough.
 
-Aim **3–5** rows; **7** ceiling. Empty if the notes do not support any. Title Case. Plural for professions (`Authors`, not Author). No geography in the name. No promotional labels (Thought Leaders, Visionaries). Casual interests stay Interests tags. Full rules: [person-category.md](person-category.md).
+Aim **3–5** rows; **7** ceiling. Empty if the notes do not support any. Missing `category` on create or a full enrich = incomplete unless the notes truly support none. Title Case. Plural for professions (`Authors`, not Author). No geography in the name. No promotional labels (Thought Leaders, Visionaries). Casual interests stay Interests tags. Full rules: [person-category.md](person-category.md).
 
 ## Tags
 
-Registry buckets only: `Education`, `Occupation`, `Interests`. Do not invent extra `tagCategory` names. Do not mechanically generate `category` from tags.
+Registry buckets only: `Education`, `Occupation`, `Interests`. Do not invent extra `tagCategory` names (`Location` included). Interests = body of work, not a tool or stack dump. Do not mechanically generate `category` from tags.
 
 See [object content standards](../../object-content-standards/SKILL.md) for shop `category` vs discover tags. That shop rule does not apply to a person.
 
@@ -81,7 +85,7 @@ See [object content standards](../../object-content-standards/SKILL.md).
 
 ## Images
 
-Photograph of the person's face. Not a company logo, book cover, or trailer thumb. Pad 1:1 white, IPFS `{cid}`. Do not generate a face unless asked.
+Photograph of the person's face. A credited About or profile headshot beats a wide street selfie and beats a Commons festival or podium shot, even when Commons is higher resolution. Not a company logo, book cover, or trailer thumb. Pad 1:1 white, IPFS `{cid}`. Do not generate a face unless asked.
 
 ## Special constraints
 
