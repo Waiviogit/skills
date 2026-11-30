@@ -32,10 +32,12 @@ If they remember one thing tomorrow, what should it be—and why should it make 
 
 Tags — same search, extra categories Maps does not already cover. Canonical keys only.
 - cuisine: extra cuisine nouns only if the official site or a named independent source states them AND they are not already in Maps types. Usually []. Never guess from the name.
-- features: amenities the guest can use, only if a source states them. Allowed examples: Outdoor seating, Patio, Takeout, Reservations, Live music, Dog-friendly, Licensed, Wheelchair access, Gluten-free options. Not slogans.
+- features: amenities the guest can use, only if a source states them. Allowed examples: Outdoor seating, Patio, Takeout, Reservations, Live music, Dog-friendly, Licensed, Wheelchair access, Gluten-free options. Not slogans. “Gluten free upon request” is a Features tag, not a title.
 - goodFor: occasions/meals a source states. Allowed examples: Breakfast, Brunch, Lunch, Dinner, Families, Kids, Groups, Date night. Not “everyone”.
 Empty array if unsure. Do not duplicate Maps cuisine. Do not invent.
 ```
+
+Those arrays are tag items. An empty array means that `tagCategory` row is still created with no items. Do not omit the row. Do not invent items.
 
 ## QA (fail = rewrite, do not publish)
 
