@@ -25,7 +25,7 @@ Product or sellable item with catalog fields.
 | `productWeight`, `size` | Physical attributes for this SKU |
 | `merchant`, `manufacturer`, `brand` | Object refs to business entities |
 | `featureList` | Bullet features from spec sheet |
-| `category` | Shop navigation departments (marketplace category path or merchant nav/About taxonomy; not a catch-all). **Not** discover `tagCategoryItem` Category tags |
+| `category` | Shop navigation departments (marketplace category path or merchant nav/About taxonomy). **Ban** All products / Uncategorized / Best Sellers / New Arrival / Sale / Featured. **Not** discover `tagCategoryItem` Category tags |
 | `saleEvent` | Promotional window when applicable |
 | `website` | `{ title: host without www, link }` — never the product name |
 

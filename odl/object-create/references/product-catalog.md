@@ -45,7 +45,6 @@ A shop URL is a full pack. A factory/social demo with no marketplace URL: watch 
 Omit `price` when the shop is quote-only. Omit `address` when `postal_code` is unknown. `telephone` value is `{ value: "<number>" }`.
 
 Size/color/amount configurator with different SKU or price → sibling products, shared `productGroupId`, one `option` per axis on each sibling. Drive live radios until URL+SKU+price change; do not invent SKUs. One SKU → omit option and productGroupId. Verify `get_object_options`. Empty options while the shop has size or color radios = incomplete.
-Shop `category` is required: marketplace category path, or merchant nav/About departments (Home, Pet, Car, Workout). No breadcrumb is not a skip. Discover Category tags do not replace it. **Ban** All products / Uncategorized / Best Sellers / New Arrival.
 
 Garbled studio labels → IPFS the official 1:1 packshot. Description: listing copy, not dose/ingredient dump. Pros: real labels only.
 
