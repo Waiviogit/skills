@@ -4,7 +4,7 @@ Bulk SKU ingest. Per-object fields: [product](product.md). Brand/merchant: [busi
 
 ## Fetch
 
-Remote catalog APIs first. Never amazon.com HTML or Tripadvisor from the agent IP. Do not scrape Instagram from this IP. Do not bulk-scan Shopify / many storefronts from the agent IP (`429`/`430` on unsigned bots). One shop ≤20 SKUs may use slow first-party HTTP.
+Remote catalog APIs first. Never scrape marketplace storefront HTML, or Tripadvisor, from the agent IP. Do not scrape Instagram from this IP. Do not bulk-scan many storefronts from the agent IP (`429`/`430` on unsigned bots). One shop ≤20 SKUs may use slow first-party HTTP.
 
 Real browser only when HTML scrape fails (JS/login/Cloudflare): one session, many URLs, then close. Not for catalog JSON the page already has.
 
@@ -28,7 +28,7 @@ Title + description = listing copy (why this house). No card fields, no aisle du
 
 ## Fields
 
-Copy when source has a value: ASINs + UPC/GTIN + MPN, price `$N.NN` (empty → leave existing), `option` `{category,value,position,image URL}`, `featureList` (skip Brand Name/Color/Manufacturer/Item Weight/Dimensions/UPC), departments = source breadcrumb names in order only, `productWeight`/`size` from **this** SKU only, Photos HTTPS (largest still), Buy button, website `{Amazon, dp URL}` when that is the listing.
+Copy when source has a value: marketplace product id + UPC/GTIN + MPN, price `$N.NN` (empty → leave existing), `option` `{category,value,position,image URL}`, `featureList` (skip Brand Name/Color/Manufacturer/Item Weight/Dimensions/UPC), Shop `category` = department names from the marketplace category path **or** the shop’s nav/About taxonomy (not Category tags). **Ban** All products / Uncategorized / Best Sellers / New Arrival / Sale / Featured. Empty, tags-only, or a catch-all = incomplete. `productWeight`/`size` from **this** SKU only, Photos HTTPS (largest still), Buy button, website `{ title: host without www, link }` (never the product name).
 
 Ratings: always create `aggregateRating` Quality and Value. First `rank_vote` only if this SKU’s source score is a number — vote Value, `round(score/5*10000)`. No source score → fields only. One number → Value not Quality.
 
@@ -38,13 +38,13 @@ Tags: always Category + Pros. Cons **only** with strong evidence. No reviews and
 
 Avatar: first unique packshot for this SKU. Studio 1:1 via [image-generate product](../../image-generate/references/product.md); else pad 1:1 + `ipfs_upload_image`. Always `{ cid }`. Never marketplace `{ url }`. **One CID per look** — different-looking siblings each get their own cid.
 
-## Merchant site (not Amazon)
+## Merchant site
 
 A shop URL is a full pack. A factory/social demo with no marketplace URL: watch the media, match the official product page (model/MPN), create/enrich brand `business` first, then the SKU.
 
 Omit `price` when the shop is quote-only. Omit `address` when `postal_code` is unknown. `telephone` value is `{ value: "<number>" }`.
 
-Size/amount configurator with different SKU or price → sibling products, shared `productGroupId`, one Size `option` each. Drive live radios until URL+SKU+price change; do not invent SKUs. One SKU → omit option and productGroupId. Verify `get_object_options`.
+Size/color/amount configurator with different SKU or price → sibling products, shared `productGroupId`, one `option` per axis on each sibling. Drive live radios until URL+SKU+price change; do not invent SKUs. One SKU → omit option and productGroupId. Verify `get_object_options`. Empty options while the shop has size or color radios = incomplete.
 
 Garbled studio labels → IPFS the official 1:1 packshot. Description: listing copy, not dose/ingredient dump. Pros: real labels only.
 
