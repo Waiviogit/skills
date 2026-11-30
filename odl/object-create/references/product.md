@@ -25,7 +25,7 @@ Product or sellable item with catalog fields.
 | `productWeight`, `size` | Physical attributes for this SKU |
 | `merchant`, `manufacturer`, `brand` | Object refs to business entities |
 | `featureList` | Bullet features from spec sheet |
-| `category` | Shop navigation departments (Amazon `category_path` or merchant nav/About taxonomy; not a catch-all). **Not** discover `tagCategoryItem` Category tags |
+| `category` | Shop navigation departments (marketplace category path or merchant nav/About taxonomy; not a catch-all). **Not** discover `tagCategoryItem` Category tags |
 | `saleEvent` | Promotional window when applicable |
 | `website` | `{ title: host without www, link }` — never the product name |
 
@@ -71,7 +71,7 @@ Do **not** put conflicting prices on one object via multiple `option` rows — s
 
 ## Categories and tags (soft)
 
-- Shop `category` — left-rail departments. Amazon: one row per `category_path[].name` in listed order. Merchant: nav / collection menu / About taxonomy (Home, Pet, Car, Workout); a SKU may sit in more than one aisle. No product-page breadcrumb is not a skip. **Ban:** All products, Uncategorized, Best Sellers, New Arrival, Sale, Featured, and copying class tags into `category`. Empty, tags-only, or a catch-all = incomplete.
+- Shop `category` — left-rail departments. Marketplace: one row per category-path name in listed order. Merchant: nav / collection menu / About taxonomy (Home, Pet, Car, Workout); a SKU may sit in more than one aisle. No product-page breadcrumb is not a skip. **Ban:** All products, Uncategorized, Best Sellers, New Arrival, Sale, Featured, and copying class tags into `category`. Empty, tags-only, or a catch-all = incomplete.
 - Discover: `tagCategory` / `tagCategoryItem` keys `Category`, `Pros`, `Cons`; `Quality`, `Value` rating dimensions
 
 ## Locales
