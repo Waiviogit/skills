@@ -54,12 +54,30 @@ Before any `title` or `description`: [restaurant-listing-copy](restaurant-listin
 
 Town / area dump: [place-import](place-import.md) first. One pin per placeId. Filter neighbor bloat.
 
-## Categories and tags (soft)
+## Category
 
-**Discover tags** (`supposed_updates`):
+Own field — not a tag bucket. Independent of Cuisine, Features, and Good For. Discovery, filtering, and navigation. Flat Title Case names. Empty on a full enrich = incomplete. Full rules: [restaurant-category.md](restaurant-category.md).
 
-- `Ambience`, `Service`, `Food`, `Value` — `aggregateRating` dimensions
-- `Cuisine`, `Features`, `Good For` — `tagCategory` keys
+Ask: would someone browsing this section naturally look for this restaurant and treat it as relevant? Technical membership is not enough.
+
+Aim **3–5** rows; **7** ceiling. Fewer is fine. Do not pad. Include broad and specialized levels when both are natural (`Asian Restaurants`, `Japanese Restaurants`, `Sushi Restaurants`).
+
+Do not assign categories that only repeat the object type (`Restaurants`, `Dining Establishments`). Bars, Pubs, Cafés, and Coffee Shops stay valid when that is the house. Plural for restaurant types. No invented compounds.
+
+Incidental menu is not a category: a few seafood plates are not Seafood Restaurants; vegan options are not Vegan Restaurants; a pizza tag on a brew pub is not Pizzerias. Amenities and occasions stay Features and Good For. Overlap is OK only when both independently earn it.
+
+## Tags
+
+Discover tags:
+
+- `Ambience`, `Service`, `Food`, `Value` — `aggregateRating` dimensions, not tag buckets
+- `Cuisine`, `Features`, `Good For` — `tagCategory` keys only
+
+Always create those three tag rows. Do not invent other names (Type, Pros, Cons, Location). Do not create a `tagCategory` named Category. Lowercase tags are OK. Do not rewrite a valid tag only to change case.
+
+- **Cuisine:** what they cook. Drop generic types (`Restaurant`, `Food`, `Establishment`). Diet words are not cuisine.
+- **Features:** amenities a source states. “Gluten free upon request” is a Features tag, not a title.
+- **Good For:** occasions or meals a source states. Meals (`breakfast`, `brunch`) are Good For, not Cuisine.
 
 Use canonical category names only.
 

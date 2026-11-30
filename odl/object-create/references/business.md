@@ -22,14 +22,29 @@ Group [`product`](product.md) objects via a [`list`](list.md) (Featured, Bestsel
 
 Use `get_update_schema({ update_type })` for `value_kind`, `cardinality`, and `localizable`.
 
-## Categories and tags (soft)
+## Category
 
-Registry `supposed_updates`:
+Own field — not a tag bucket. Discovery, filtering, and navigation. Flat Title Case names. Empty on a full enrich = incomplete.
 
-- `aggregateRating`: "Overall"
-- `tagCategory`: "Pros", "Cons"
+Ask: would someone browsing this section naturally look for this business and treat it as relevant? Technical membership is not enough. Drop any row that needs a long justification.
 
-See [object content standards](../../object-content-standards/SKILL.md) for shop `category` vs discover tags.
+Aim **3–5** rows; **7** ceiling. Fewer is fine. Do not pad. Exceed 7 only when the house is clearly several businesses. Include broad and specialized levels when both are natural (`Shopping`, `Clothing Stores`, `Outdoor Clothing`). Plural for business types (`Supermarkets`). No geography in the name. Reuse known names; no invented compounds.
+
+Incidental SKU is not a category (flowers in a supermarket are not Florists). Do not categorize every product. Classify the house, not the current collection.
+
+Ban All products, Uncategorized, Best Sellers, New Arrival, Sale, Featured. Do not copy Type or Pros into `category`. Ops traits (parking, hours) stay Pros or Cons unless they are a recognized segment.
+
+## Tags
+
+Always create three `tagCategory` rows: **Type**, **Pros**, **Cons**. Do not invent other names. Do not create a `tagCategory` named Category. `aggregateRating` dimension stays **Overall**.
+
+Sentence case. One characteristic per tag. Reuse existing tags. No slogans, SKUs, or combined phrases. Do not pad a bucket so it is non-empty.
+
+- **Type:** what the house is — business types, roles, models, specializations, common alternate names. Neutral. No quality judgments. Overlap with `category` is OK.
+- **Pros:** useful traits customers look for. Objective facts from verified info. Do not turn promo copy into facts.
+- **Cons:** supported limitations or recurring complaints. Empty is allowed. Do not invent a con to balance Pros. No data is not a con.
+
+Shop department rules in [object content standards](../../object-content-standards/SKILL.md) do not replace this directory field.
 
 ## Locales
 
