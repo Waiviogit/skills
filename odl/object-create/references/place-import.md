@@ -47,6 +47,7 @@ Object id: `{3-letter}-{slug}`. Collisions get `-2`.
 3. `ipfs_upload_image` → `{ cid }`.
 4. **One pin per venue** unless a later photos scrape actually returns more stills (those go to Photos — [restaurant-gallery](restaurant-gallery.md)).
 5. Persist `object_id → cid` so a retry does not re-upload.
+6. Uploads are limited per account. Before the run call `ipfs_upload_limits({ account })`; if the day budget is smaller than the venues left, import that many today and resume from the manifest tomorrow. Pace by `rateLimit.remaining` / `resetSec` from each upload; on a limit error wait the seconds it names. Never assume fixed numbers.
 
 ## Filter
 

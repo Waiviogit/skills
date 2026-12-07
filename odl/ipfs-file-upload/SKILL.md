@@ -23,7 +23,7 @@ Agent-wallet **`ipfs_upload_image`** → `/upload/image`. **`ipfs_upload_file`**
 | Tool | Max bytes | Typical payload |
 |------|-----------|-----------------|
 | `ipfs_upload_image` | 50 MiB | Avatars, gallery photos |
-| `ipfs_upload_file` | **10 MiB** | ODL `{ "events": [...] }` JSON for `batch_import` |
+| `ipfs_upload_file` | **10 MiB** | ODL batch file `{ "author": "...", "events": [...] }` for `batch_import` |
 
 Gateway accepts up to 16 MiB on `/upload/file`; agent-wallet enforces 10 MiB client-side. Indexer `batch_import` cap is also 16 MiB.
 
@@ -38,13 +38,38 @@ Docker Compose defaults both services to `http://ipfs:5001`. Split stacks or mis
 1. `odl_build_object_create` or `odl_build_update_create` → `requiresIpfsBatch: true`, `envelopeJson`
 2. `ipfs_upload_file({ content: envelopeJson, account })` → `{ cid }`
 3. `odl_build_batch_import({ account, cid })` → `{ ops }`
-4. `wallet_broadcast` / `has_broadcast`
+4. `wallet_broadcast` / `has_broadcast` signed by that same `account`
 
 Web uses the same pattern via `uploadOdlToIpfs` + `buildOdlBatchImportOp` — see object-create-broadcast (`docs/apps/web/spec/object-create-broadcast.md`).
 
+## Batch file author
+
+`envelopeJson` from the builders is a batch file: `{ "author": "<creator>", "events": [...] }`, `author` first. Upload it **unchanged**.
+
+- chain-indexer imports the file only when `author` is the account that signs the `batch_import`. Another account's CID, a missing `author`, or `author` after `events` → the whole file is dropped (nothing written, no `batch_import_completed`).
+- So `creator` in the builder, `account` in `ipfs_upload_file` and `odl_build_batch_import`, and the broadcasting account must be the same account.
+- A hand-built file (not from `odl_build_*`) must start with `"author": "<signing account>"`; in code use `buildOdlBatchFileJson` / `buildOdlBatchFileFromOp` from `@opden-data-layer/hive-broadcast`.
+
+Rule, manual check and limits: authorship of IPFS batch files (`docs/spec/ipfs-batch-authorship.md`).
+
 ## Prerequisites
 
-Same as [ipfs-image-upload.md](../ipfs-image-upload/SKILL.md): active Waivio JWT (`waivio_auth_*`), agent-wallet bearer token, `WAIVIO_API_ORIGIN` pointing at the stack with ipfs-gateway.
+- agent-wallet bearer token, `WAIVIO_API_ORIGIN` pointing at the stack with ipfs-gateway.
+- Upload credentials for the account, either:
+  - `apiKey` (`opin_sk_…`, created at `/api-keys` on the site) in its `accounts.json` entry — no Waivio session needed; or
+  - an active Waivio JWT (`waivio_auth_start` → `waivio_auth_status`).
+  `wallet_accounts` shows which one is used (`ipfsAuth`: `api_key` / `jwt` / `none`).
+
+## Upload limits
+
+Uploads are limited per account; images and files share one counter, and all keys and the JWT of an account count together. **Do not assume numbers** — they change:
+
+- `ipfs_upload_limits({ account })` → `{ mode, limits: { per_minute, per_day }, usage: { minute, day }, reset: { minute_sec, day_sec } }` (not counted). Call it before bulk work.
+- Every upload result carries `rateLimit: { limit, remaining, resetSec }` when uploads are counted; pace by it.
+- Over the limit the tool fails with `RATE_LIMIT_EXCEEDED` (minute) or `QUOTA_EXCEEDED` (UTC day) and the seconds to wait. Wait that long; do not loop retries. On `QUOTA_EXCEEDED` stop and continue the next day.
+- `API key … was rejected` → the key was revoked: create a new one at `/api-keys` and update `accounts.json`.
+
+HTTP clients without agent-wallet: `GET /ipfs-gateway/upload/rate-limit/me` with the same credentials, and the `RateLimit-*` / `Retry-After` headers. Spec: upload rate limit (`docs/apps/ipfs-gateway/spec/upload-rate-limit.md`).
 
 ## Related
 

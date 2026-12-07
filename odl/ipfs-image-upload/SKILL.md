@@ -11,9 +11,11 @@ Use this skill when an agent must attach images to ODL object updates via `agent
 
 ## Prerequisites
 
-1. Active Waivio JWT session (`waivio_auth_start` → `waivio_auth_status`).
+1. Upload credentials for the account: `apiKey` (`opin_sk_…` from `/api-keys`) in its `accounts.json` entry, or an active Waivio JWT session (`waivio_auth_start` → `waivio_auth_status`). `wallet_accounts` → `ipfsAuth` shows which.
 2. `agent-wallet` MCP bearer token.
 3. Default API origin: `https://waiviodev.com` (`WAIVIO_API_ORIGIN` override for other stacks).
+
+Uploads count against the account's upload limit (shared with `ipfs_upload_file`). Read the current numbers with `ipfs_upload_limits({ account })` instead of assuming them, pace by `rateLimit.remaining` in each result, and on a limit error wait the seconds it names — do not loop retries. Reuse a CID you already uploaded instead of uploading the same image again. Details: [ipfs-file-upload § Upload limits](../ipfs-file-upload/SKILL.md#upload-limits).
 
 ## Upload tool
 
@@ -21,7 +23,7 @@ Use this skill when an agent must attach images to ODL object updates via `agent
 ipfs_upload_image({ filePath: "/absolute/or/relative/path/to/image.png" })
 ```
 
-Returns `{ cid, contentUrl, url? }`. **Never** write `url` or `contentUrl` into ODL updates when `cid` is present — on-chain value is `{ "cid": "<returned-cid>" }` only.
+Returns `{ cid, contentUrl, url?, rateLimit? }`. **Never** write `url` or `contentUrl` into ODL updates when `cid` is present — on-chain value is `{ "cid": "<returned-cid>" }` only.
 
 **Exception — Hive account profile** (user avatar / cover, not an object): `profile_image` takes the full `contentUrl`, not `{ cid }`. Use [hive-account-profile-update](../hive-account-profile-update/SKILL.md).
 

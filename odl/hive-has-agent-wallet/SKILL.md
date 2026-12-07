@@ -168,7 +168,8 @@ Tool names:
 | `odl_build_object_create` | Build `custom_json` ops for **new** objects only (always includes `object_create`); returns `requiresIpfsBatch` + `envelopeJson` when payload cannot fit on chain |
 | `odl_build_update_create` | Build single `update_create` op for an **existing** object; returns `requiresIpfsBatch` + `envelopeJson` when one event exceeds 8192 bytes |
 | `odl_build_gallery_item` | Build `imageGalleryItem` op for an **existing** object (album ensure when needed) |
-| `ipfs_upload_file` | Upload ODL envelope JSON (inline `content` or `filePath`); max **10 MiB**; returns `{ cid }` |
+| `ipfs_upload_file` | Upload the ODL batch file `envelopeJson` unchanged (inline `content` or `filePath`); max **10 MiB**; returns `{ cid, rateLimit? }`. Uses the account `apiKey` from `accounts.json`, else its Waivio JWT |
+| `ipfs_upload_limits` | The account's current upload limits and usage (not counted) — read before bulk uploads |
 | `odl_build_batch_import` | Build one `batch_import` op referencing an IPFS CID from `ipfs_upload_file` |
 | `odl_build_update_vote` | Build one `update_vote` (`for` / `against` / `remove`) on an existing `update_id` — “delete a field value” = `against`, see [object-remove](../object-remove/SKILL.md) |
 | `has_broadcast` | Start sign flow; returns `requestId` |
@@ -230,9 +231,9 @@ When `odl_build_object_create` or `odl_build_update_create` returns `requiresIpf
 
 1. `ipfs_upload_file({ content: envelopeJson, account })` → `{ cid }`
 2. `odl_build_batch_import({ account, cid })` → `{ ops }`
-3. `wallet_broadcast` / `has_broadcast` with those ops
+3. `wallet_broadcast` / `has_broadcast` with those ops, signed by the same `account`
 
-Never broadcast an oversize `custom_json` directly. Indexer replays child events from the IPFS file via `batch_import`. See [ipfs-file-upload.md](../ipfs-file-upload/SKILL.md).
+`envelopeJson` is `{ "author": <creator>, "events": [...] }`; the indexer drops the file when `author` is not the account that signs `batch_import`. Never broadcast an oversize `custom_json` directly. Indexer replays child events from the IPFS file via `batch_import`. See [ipfs-file-upload.md](../ipfs-file-upload/SKILL.md).
 
 ### 6. Gallery item on existing object
 

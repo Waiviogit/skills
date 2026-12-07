@@ -57,7 +57,7 @@ If a knowledge tool is on the server `tools/list` but missing from this sessionâ
 
 ## Pitfalls
 
-- JWT is for IPFS only. Do not start `waivio_auth_start` while a HAS/local broadcast is waiting.
+- IPFS uploads use the account's `apiKey` from `accounts.json` when set, else the Waivio JWT. Do not start `waivio_auth_start` while a HAS/local broadcast is waiting.
 - **Stage, then ask, then swap.** Unpack + hash first. Do not retry a blocked kill of `:7500`.
 - `agent-wallet-portable` may be a real directory, not a junction. After the process is stopped: move the old dir aside, then junction to the unpacked upgrade.
 - On Windows, `mklink /J` is the reliable junction for `node_modules`. bash `ln -s` often copies.

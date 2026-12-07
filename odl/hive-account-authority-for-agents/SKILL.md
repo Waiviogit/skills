@@ -172,7 +172,7 @@ Example: `wallet_broadcast({ account: "waivio.import", ops, keyType: "posting" }
 
 ## Multi-account registry
 
-agent-wallet loads multiple Hive accounts from `accounts.json` (or env fallback). Each entry has its own keys, Waivio JWT session, and notifications WS connection. See multi-account spec (`docs/apps/agent-wallet/spec/multi-account.md`).
+agent-wallet loads multiple Hive accounts from `accounts.json` (or env fallback). Each entry has its own keys, optional `apiKey` (`opin_sk_…`, used for IPFS uploads instead of the Waivio JWT), Waivio JWT session, and notifications WS connection. See multi-account spec (`docs/apps/agent-wallet/spec/multi-account.md`).
 
 `wallet_broadcast`, `has_broadcast`, Waivio auth, IPFS upload, and notifications tools accept optional `account`; omit to use the default (first registry entry).
 
