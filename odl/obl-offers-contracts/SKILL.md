@@ -68,6 +68,7 @@ HTTP parity: query-api OBL spec (`docs/apps/query-api/spec/obl.md`).
    - `buildOblOfferRetireOp` — retire
 3. Broadcast via wallet / payload-only / session key per [broadcast skill](../hive-blockchain-broadcast/SKILL.md).
 4. After index lag, verify with `get_obl_offer`.
+5. Give the offer a page: a single-author `signed_offer` (`kind = offer`) or `signed_request` (`kind = request`) object with an `oblOffer` row holding the `offer_id` — see [signed-offer](../object-create/references/signed-offer.md). The page carries the descriptions for people and for agents, tags, price and ratings; editing it does not create a new offer version. One page may link several offers (tiers). To create both in one Hive transaction, put the `offer_publish` op first. `get_obl_offer` returns `object_id` once the page is linked.
 
 ## Steps — sign contract (`buildOblContractSignOp`)
 
