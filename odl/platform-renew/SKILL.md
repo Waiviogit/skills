@@ -30,16 +30,16 @@ npx skills add https://github.com/Waiviogit/skills
 
 Repo: [Waiviogit/skills](https://github.com/Waiviogit/skills).
 
-After sync, **re-read** [hive-has-agent-wallet](../hive-has-agent-wallet/SKILL.md). If the catalog copy lagged behind a portable release, restore portable install from that skill.
+After sync, **re-read** [hive-has-agent-wallet](../hive-has-agent-wallet/SKILL.md).
 
 ## 2. Agent-wallet
 
-Latest tag: GitHub `Waiviogit/open-data-layer` `releases/latest` (`agent-wallet-v*` / `agent-wallet.js`).
+Latest tag: GitHub `Waiviogit/open-infrastructure` `releases/latest` (`agent-wallet-v*`; assets `agent-wallet-portable.tar.gz` and `SHA256SUMS`).
 
 Install, hash check, MCP registration, and tool table live in [hive-has-agent-wallet](../hive-has-agent-wallet/SKILL.md). Here only:
 
-1. Download the portable / `agent-wallet.js` from that release.
-2. Verify the published hash (`agent-wallet.js.sha256`) **before** running.
+1. Download `agent-wallet-portable.tar.gz` from that release and unpack it into a new directory.
+2. Verify the unpacked files against the published `SHA256SUMS` **before** running.
 3. Do **not** kill the process on `:7500` unless the user separately says yes to stopping that daemon. “Renew wallet” is not enough.
 4. Smoke `hive_build_post` only. Never broadcast the smoke ops.
 

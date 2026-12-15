@@ -43,23 +43,44 @@ Local NestJS daemon (`apps/agent-wallet`) that holds a **HAS session** (not priv
 
 **Requirements:** Node.js 20+ (uses global `crypto.randomUUID()`).
 
-### Option A — single-file release (recommended)
+### Option A — portable release (recommended)
+
+Also needs **pnpm** (`corepack enable`, or `npm install -g pnpm`).
+
+Each [release](https://github.com/Waiviogit/open-infrastructure/releases) (`agent-wallet-v*`) has two assets: `agent-wallet-portable.tar.gz` and `SHA256SUMS`. There is **no** single-file `agent-wallet.js` download. The archive is flat (no top-level folder) and holds `main.js`, `package.json`, `pnpm-lock.yaml`, `install.sh`, `install.ps1` and `SHA256SUMS`, so unpack it into its own directory.
 
 ```bash
-curl -Lo agent-wallet.js \
-  https://github.com/Waiviogit/open-data-layer/releases/latest/download/agent-wallet.js
-curl -Lo agent-wallet.js.sha256 \
-  https://github.com/Waiviogit/open-data-layer/releases/latest/download/agent-wallet.js.sha256
-sha256sum -c agent-wallet.js.sha256   # POSIX — verify before running
-node agent-wallet.js
+BASE=https://github.com/Waiviogit/open-infrastructure/releases/latest/download
+curl -LO "$BASE/agent-wallet-portable.tar.gz"
+curl -LO "$BASE/SHA256SUMS"
+mkdir -p agent-wallet-portable
+tar xzf agent-wallet-portable.tar.gz -C agent-wallet-portable
+cd agent-wallet-portable
+sha256sum -c ../SHA256SUMS   # verify before running; macOS: shasum -a 256 -c ../SHA256SUMS
+bash install.sh
+node main.js
 ```
 
 PowerShell:
 
 ```powershell
-Invoke-WebRequest -Uri https://github.com/Waiviogit/open-data-layer/releases/latest/download/agent-wallet.js -OutFile agent-wallet.js
-node agent-wallet.js
+$base = 'https://github.com/Waiviogit/open-infrastructure/releases/latest/download'
+Invoke-WebRequest "$base/agent-wallet-portable.tar.gz" -OutFile agent-wallet-portable.tar.gz
+Invoke-WebRequest "$base/SHA256SUMS" -OutFile SHA256SUMS
+New-Item -ItemType Directory -Force agent-wallet-portable | Out-Null
+tar -xzf agent-wallet-portable.tar.gz -C agent-wallet-portable
+Get-Content SHA256SUMS | ForEach-Object {
+  $hash, $name = $_ -split '\s+', 2
+  if ((Get-FileHash "agent-wallet-portable\$name" -Algorithm SHA256).Hash -ne $hash) { throw "hash mismatch: $name" }
+}
+Set-Location agent-wallet-portable
+pnpm install --prod --ignore-workspace --no-frozen-lockfile
+node main.js
 ```
+
+`install.sh` / `install.ps1` run exactly one command: `pnpm install --prod --ignore-workspace --no-frozen-lockfile`, which installs the runtime dependencies listed in `package.json` into that directory. Starting the daemon does not log in, sign or broadcast anything.
+
+To pin a version, replace `latest/download` with `download/agent-wallet-v<version>`.
 
 **Preferred:** register agent-wallet as an MCP server — see MCP client setup (`docs/apps/agent-wallet/spec/mcp-client-setup.md`) (Cursor `.cursor/mcp.json`, Claude, Codex, Hermes). Read the bearer token from `~/.odl/agent-wallet.token` and paste it into the config headers (or pin with `AGENT_WALLET_BEARER_TOKEN`).
 
